@@ -1,0 +1,2429 @@
+/* Shared controls. Field, segment and action states use the same timing. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+button,
+select,
+input:not([type='checkbox']),
+textarea,
+summary,
+a,
+.strat,
+.miniTrace,
+.moneyInput,
+.search,
+.codeBox,
+.vValue,
+.lrTable td,
+.tabs button:after {
+  transition-property: color, background-color, border-color, box-shadow, opacity, filter;
+  transition-timing-function: var(--ease);
+  transition-duration: 180ms;
+}
+b,
+strong,
+h2,
+h3 {
+  font-weight: 500;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Tabs keep a full-height hit target. The keyboard ring follows the label
+   clear of the dialog edge, leaving its selection underline unobstructed. */
+@media (forced-colors: none) {
+  :is(nav, .tabs, .labModes) > button:focus-visible {
+    position: relative;
+    outline: none;
+  }
+  :is(nav, .tabs, .labModes) > button:focus-visible::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    inset-inline: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: min(32px, calc(100% - 8px));
+    border-radius: var(--small-r);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 67%, transparent);
+    background: color-mix(in srgb, var(--green) 5%, transparent);
+  }
+}
+input:not([type='checkbox']),
+select,
+.moneyInput,
+.search,
+.codeBox,
+.btn {
+  border-radius: var(--small-r);
+}
+input:not([type='checkbox']),
+select,
+.moneyInput,
+.search,
+.codeBox,
+textarea,
+#autoMarket,
+#frequency {
+  color: var(--ink);
+  background: var(--field);
+  border-color: var(--line);
+}
+select option {
+  color: var(--ink);
+  background: var(--paper);
+}
+input:not([type='checkbox']):hover,
+select:hover,
+.moneyInput:hover,
+.search:hover,
+.codeBox:hover {
+  border-color: var(--edge);
+}
+input:not([type='checkbox']):focus,
+select:focus,
+.moneyInput:focus-within,
+.codeBox:focus-within,
+.search:focus-within {
+  border-color: color-mix(in srgb, var(--green) 60%, transparent);
+  box-shadow: var(--focus-ring);
+}
+/* A prefix icon and its input share a single focus ring. */
+:is(.moneyInput, .search) input:not([type='checkbox']) {
+  background: transparent;
+  box-shadow: none;
+}
+input:where([type='date'], [type='number']),
+.moneyInput {
+  font-variant-numeric: tabular-nums;
+}
+.btn {
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+.btn:hover:not(:disabled) {
+  background-color: var(--surface-2);
+  border-color: var(--edge);
+}
+.btn.primary,
+.btn.primary:hover:not(:disabled) {
+  background: var(--action);
+  color: var(--buttonInk);
+  border: 1px solid var(--action-edge);
+  box-shadow:
+    inset 0 1px 0 var(--action-sheen),
+    0 2px 4px var(--shade);
+}
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+.btn.primary:active:not(:disabled) {
+  filter: brightness(0.94);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+.btn.accent {
+  background: var(--mint);
+  border-color: var(--accentBorder);
+  color: var(--accentInk);
+}
+.btn.accent:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--green) 15%, transparent);
+  border-color: color-mix(in srgb, var(--green) 36%, transparent);
+}
+.btn.danger,
+.danger {
+  color: var(--red);
+}
+.btn.danger:hover:not(:disabled) {
+  background: var(--redSoft);
+  border-color: var(--redBorder);
+}
+#toast {
+  font-weight: 500;
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px var(--shade);
+  pointer-events: none;
+}
+:root[data-theme='dark'] .pad {
+  background-color: var(--field);
+}
+:root[data-theme='dark'] #tip {
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.29);
+}
+/* The numeric alternate gives '-' the same advance and height as '+'.
+   Restrict it to actual values. A date, a formula or a strategy title
+   keeps its normal hyphens. No underlying text is rewritten. */
+:is(.pos, .neg),
+.tickerQuote em,
+#performance b,
+.changeDay,
+.riskY,
+.riskX,
+.tipRow b,
+.vTotal strong,
+.vStatsGrid strong,
+.lrMetric b,
+.lrStats strong {
+  font-feature-settings: 'ss20' 1;
+}
+:is(.tickerQuote, #performance b, .stratLine > span, .priceLine b, .tipRow b, .lrMetric b, td) {
+  font-kerning: none;
+}
+:is(
+  .tapeLabel,
+  .perfFocus > span,
+  .perfItem > span,
+  .perfMinor button,
+  .benchRow,
+  .priceLine,
+  #visibleRange
+) {
+  font-weight: 420;
+}
+/* Use the same width and rhythm for monetary amounts across all panels. */
+.tickerQuote strong,
+.tickerQuote em,
+.stratLine > span,
+.legend b,
+.priceLine b,
+.changeDay,
+.vTotal strong,
+.vTotal b,
+.vStatsGrid strong,
+.trialList button,
+.lrMetric b,
+.lrStats strong,
+.lrCard strong {
+  font-family: var(--figures);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.resultNav {
+  min-height: 49px;
+  padding: 0 var(--inline);
+  gap: 9px;
+}
+.resultNav .tabs {
+  gap: 23px;
+}
+.resultNav .tabs .active:after {
+  height: 0;
+}
+.resultNav select {
+  background: var(--surface-1);
+  height: 29px;
+  border-radius: 6px;
+  border-color: transparent;
+  color: var(--secondary);
+}
+.resultNav select:hover {
+  color: var(--ink);
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+#results {
+  scroll-margin-top: 8px;
+}
+#table table thead th {
+  background: var(--subtleSurface);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+#table table thead th:first-child {
+  z-index: 2;
+}
+#table table tbody tr:hover td {
+  background-color: var(--hover);
+}
+#table table tbody tr td {
+  font-size: 13px;
+}
+#table table thead th button {
+  color: var(--secondary);
+}
+#table table thead th button:hover {
+  color: var(--green);
+}
+#table .swatch {
+  flex-shrink: 0;
+}
+#results .resultNav {
+  min-height: 50px;
+}
+#runContext {
+  line-height: 1.8;
+}
+#editor.editor {
+  width: min(1080px, 97vw);
+}
+#editor .dialogFoot .btn:not(.primary, .danger):not(:hover) {
+  color: var(--secondary);
+  border-color: transparent;
+  background: transparent;
+}
+.dialogHeader {
+  padding: 15px 22px;
+  min-height: 57px;
+}
+.dialogFoot {
+  padding: 15px 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 770px) {
+  #results .resultNav {
+    padding-bottom: 7px;
+  }
+  .resultNav .tabs {
+    gap: 15px;
+  }
+}
+@media (max-width: 690px) {
+  #editor .headingIcon,
+  #editor #editorContext {
+    display: none;
+  }
+  #editor .dialogHeader .subtle {
+    font-size: 12px;
+    padding: 5px 2px;
+  }
+  #editor .dialogHeader .subtle i {
+    display: none;
+  }
+}
+.toResults {
+  font-size: 12px;
+  gap: 3px;
+  margin-left: 12px;
+}
+.toResults i[data-i],
+.toChart i[data-i] {
+  width: 14px;
+  height: 14px;
+}
+.toChart {
+  gap: 4px;
+  font-size: 12px;
+}
+.chartCard.large .toResults {
+  display: none;
+}
+@media (max-width: 1170px) {
+  .toChart {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 1200px) {
+  .matrixEmpty {
+    flex-wrap: wrap;
+  }
+}
+/* Application frame. On desktop the tape, overview and plot tools are
+   the only three persistent rows above the candles. */
+:root {
+  --gutter: 16px;
+  --inline: 16px;
+  --top-h: 56px;
+  --summary-h: 88px;
+  --toolbar-h: 56px;
+  --nav-h: 26px;
+  --foot-h: 38px;
+}
+.frame {
+  width: min(100% - 2 * var(--gutter), 2020px);
+  margin-inline: auto;
+}
+main.frame {
+  padding-bottom: 24px;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+}
+.topbar {
+  height: var(--top-h);
+  gap: 8px;
+}
+.brand,
+.markets,
+#quoteTape,
+.tickerQuote,
+nav,
+.runControls {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 8px;
+  user-select: none;
+  margin-right: 16px;
+}
+.brand svg {
+  width: 32px;
+  height: 32px;
+}
+.brand strong {
+  font: 545 21px/1 var(--ui);
+  letter-spacing: -0.025em;
+}
+.markets {
+  gap: 12px;
+  flex: none;
+}
+.tapeLabel {
+  font-size: 12px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+#quoteTape {
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ticker {
+  height: 32px;
+  color: var(--secondary);
+  padding: 0 clamp(8px, 0.84vw, 18px);
+  gap: 8px;
+  border-radius: var(--small-r);
+  font-size: 14px;
+  flex: none;
+}
+.ticker:hover {
+  background: var(--surface-2);
+}
+.ticker.active {
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px var(--accentBorder);
+}
+.tickerSymbol {
+  text-align: left;
+  width: 31px;
+  font-weight: 530;
+  letter-spacing: 0.012em;
+}
+.ticker.active .tickerSymbol {
+  color: var(--accentInk);
+}
+.tickerQuote {
+  gap: 8px;
+}
+.tickerQuote strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+.tickerQuote em {
+  font-size: 12px;
+  font-style: normal;
+}
+.ticker.oldQuote .tickerSymbol {
+  text-decoration: underline dotted var(--gold);
+  text-underline-offset: 4px;
+}
+/* Let the actual quote widths decide how much status text fits. Keep
+   the control and its accessible name intact when the clock folds away. */
+.statusSlot {
+  display: contents;
+}
+@media (min-width: 771px) {
+  .statusSlot {
+    display: flex;
+    align-items: center;
+    container: quote-status / inline-size;
+    flex: 0 1 180px;
+    min-width: 38px;
+  }
+}
+@container quote-status (width < 173px) {
+  #sourceStatus time {
+    display: none;
+  }
+}
+@container quote-status (width < 94px) {
+  #sourceStatus span {
+    display: none;
+  }
+}
+#sourceStatus {
+  gap: 5px;
+  font-size: 12px;
+  flex: none;
+  position: relative;
+  padding: 8px 9px 8px 12px;
+  color: var(--secondary);
+}
+#sourceStatus::before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  top: 6px;
+  left: 10px;
+  z-index: 1;
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+#sourceStatus i {
+  width: 16px;
+  height: 16px;
+}
+#sourceStatus[data-status='loading'] i {
+  animation: rotating 1.35s linear infinite;
+}
+#sourceStatus:is([data-status='partial'], [data-status='failed']) {
+  color: var(--gold);
+}
+nav {
+  gap: 20px;
+  flex: none;
+  margin-inline: 8px;
+}
+nav button {
+  height: 32px;
+  color: var(--secondary);
+}
+nav button:hover {
+  color: var(--ink);
+}
+#openResearch i {
+  color: var(--accentInk);
+}
+.topline {
+  height: 18px;
+  width: 1px;
+  background: var(--border);
+  flex: none;
+  margin-inline: 4px;
+}
+.topbar .icon {
+  color: var(--secondary);
+  width: 32px;
+  height: 32px;
+}
+.topbar .icon:hover {
+  color: var(--ink);
+}
+
+/* Common baseline for signed returns, with price and fill details secondary. */
+.summaryBar {
+  height: var(--summary-h);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.3vw, 56px);
+  padding-inline: var(--inline) 0;
+}
+#performance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  gap: 16px;
+}
+#performance :is(b, .perfTotal b span),
+.benchRow b,
+#configSummary {
+  font-family: var(--figures);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.perfFocus,
+.perfItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.4;
+  min-width: 0;
+}
+.perfFocus {
+  gap: 2px;
+  max-width: clamp(156px, 12vw, 220px);
+}
+.perfFocus > span,
+.perfItem > span,
+.perfMinor button,
+.benchRow {
+  font-size: 12px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.perfFocus > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+.perfFocus em {
+  color: var(--ink);
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.perfFocus:hover em,
+.perfMinor button:hover {
+  color: var(--accentInk);
+}
+.perfFocus .swatch {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+.perfFocus i[data-i],
+.perfTrades i[data-i] {
+  width: 13px;
+  height: 13px;
+  color: var(--quiet);
+}
+.perfFocus b {
+  font-size: 28px;
+  line-height: 1.15;
+}
+.perfFocus b.longReturn {
+  font-size: clamp(17px, 1.8vw, 28px);
+}
+.perfFocus b,
+.perfItem b,
+.perfMinor b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.perfItem b {
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.perfItem {
+  flex: none;
+}
+.perfMinor,
+.comparison {
+  display: grid;
+  gap: 5px;
+}
+.perfMinor {
+  flex: none;
+  min-width: 134px;
+  max-width: 180px;
+}
+.perfMinor button {
+  justify-content: space-between;
+  gap: 10px;
+}
+.perfMinor b {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.comparison {
+  width: clamp(150px, 15vw, 310px);
+  flex-shrink: 1;
+}
+.benchRow {
+  display: grid;
+  grid-template-columns: 26px minmax(34px, 1fr) minmax(56px, auto);
+  gap: 8px;
+  align-items: center;
+}
+.benchRow b {
+  text-align: right;
+}
+.benchTrack {
+  height: 5px;
+  border-radius: 1px;
+  background: var(--surface-2);
+  position: relative;
+}
+.benchTrack i {
+  display: block;
+  position: absolute;
+  height: 100%;
+  border-radius: 1px;
+  opacity: 0.8;
+}
+.benchTrack::before {
+  content: '';
+  position: absolute;
+  left: var(--zero);
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--quiet);
+}
+.runControls {
+  gap: 12px;
+  flex: none;
+}
+#configButton {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--small-r);
+  background: var(--surface-2);
+  color: var(--secondary);
+  font-size: 12px;
+  gap: 8px;
+}
+#configSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#configSummary b {
+  color: var(--ink);
+}
+#configSummary span:before {
+  content: '·';
+  color: var(--quiet);
+  margin-right: 7px;
+}
+#configButton i {
+  height: 15px;
+  width: 15px;
+}
+#configButton i:last-child {
+  width: 13px;
+}
+#configButton.changed {
+  box-shadow: inset 0 0 0 1px var(--warningBorder);
+  color: var(--gold);
+}
+#configButton:hover,
+.topbar button[aria-expanded='true'],
+button[popovertarget][aria-expanded='true'] {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+.run {
+  height: 38px;
+  padding-inline: 18px;
+}
+.run i {
+  height: 14px;
+  width: 14px;
+}
+#dirty,
+#labBackground {
+  margin: 0 0 12px;
+}
+
+/* Top-layer controls share the same placement and dismissal behavior. */
+.flyout {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-height: calc(100dvh - 16px);
+  max-width: calc(100% - 16px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--elevation);
+  padding: 16px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  width: 340px;
+  font-size: 14px;
+}
+.flyHead,
+.flyRow,
+.flyFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.flyHead {
+  margin-bottom: 8px;
+}
+.flyHead .icon {
+  margin-right: -6px;
+  color: var(--secondary);
+}
+.flyFoot {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 16px;
+}
+.flyRow {
+  min-height: 48px;
+  color: var(--secondary);
+}
+.flyout input:not([type='checkbox']),
+.flyout select,
+.flyout .moneyInput {
+  height: 36px;
+  font-size: 14px;
+}
+.flyout select,
+.flyout .moneyInput {
+  width: 148px;
+}
+.flyout .moneyInput input:not([type='checkbox']) {
+  height: 100%;
+  padding: 0;
+}
+#setup {
+  width: 400px;
+}
+.dateField {
+  margin-block: 16px;
+}
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.dates label {
+  display: grid;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+.dates input[type='date'] {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 9px;
+}
+#periods {
+  height: 34px;
+}
+#periods button {
+  font-size: 12px;
+  padding: 0 6px;
+}
+#marketSummary,
+#configNote,
+.chartGuide {
+  font-size: 12px;
+  color: var(--secondary);
+  line-height: 1.65;
+}
+#configNote,
+.chartGuide {
+  margin-top: 8px;
+}
+#configNote.invalid {
+  color: var(--red);
+}
+.quoteTimes {
+  padding-block: 8px;
+}
+.quoteTimes div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 4px;
+}
+.quoteTimes b {
+  color: var(--ink);
+}
+.quoteWarning {
+  color: var(--gold);
+  white-space: pre-line;
+}
+#marketSummary {
+  margin-bottom: 10px;
+}
+#newStrategy {
+  width: 222px;
+  padding: 6px;
+}
+#newStrategy button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--small-r);
+}
+#newStrategy button:hover {
+  background-color: var(--surface-2);
+}
+#newStrategy i,
+#newStrategy small {
+  color: var(--secondary);
+}
+#newStrategy small {
+  font-size: 12px;
+  margin-left: auto;
+}
+#newStrategy #composeStrategy {
+  background: var(--mint);
+  color: var(--accentInk);
+}
+#newStrategy #composeStrategy i {
+  color: inherit;
+}
+#newStrategy #composeStrategy:hover {
+  background: color-mix(in srgb, var(--green) 15%, transparent);
+}
+#indicatorPanel .seg {
+  height: 32px;
+}
+#indicatorPanel .seg button {
+  font-size: 12px;
+  padding-inline: 8px;
+}
+#colorToggle {
+  font-size: 14px;
+}
+.chartRange {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* The rail is bounded independently so adding a parameter sweep cannot
+   push the navigator or the results jump below the screen. */
+.workspace {
+  display: grid;
+  grid-template-columns: clamp(264px, 21vw, 348px) minmax(0, 1fr);
+  gap: var(--gutter);
+  height: max(430px, calc(100dvh - var(--top-h) - 1px - var(--summary-h) - var(--gutter)));
+  margin-bottom: var(--gutter);
+}
+.workspace > .card,
+#results {
+  border: 0;
+  box-shadow: none;
+  border-radius: 10px;
+}
+.rail,
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.rail {
+  padding: 0 var(--inline) var(--inline);
+}
+.railTitle,
+.chartTitle {
+  height: var(--toolbar-h);
+  gap: 12px;
+  flex: none;
+}
+.railTitle h2 {
+  font-size: 14px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.railTitle .count {
+  font: 500 12px var(--figures);
+  color: var(--secondary);
+}
+.railTitle .link {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.railTitle .link:hover {
+  color: var(--forest);
+  text-decoration: none;
+}
+#strategyMenu {
+  width: 28px;
+  height: 28px;
+  background-color: var(--mint);
+  color: var(--accentInk);
+}
+#strategyMenu:hover {
+  background-color: color-mix(in srgb, var(--green) 17%, transparent);
+}
+.strats {
+  margin-inline: -8px;
+  min-height: 112px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 2px;
+}
+.strats:not(:has(.strat:nth-child(5))) {
+  flex-shrink: 0;
+}
+.strat {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--small-r);
+  margin-bottom: 4px;
+}
+.strat.focus .check {
+  position: relative;
+}
+.strat.focus .check::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: -2px;
+  width: 2px;
+  height: 17px;
+  background: var(--swatch);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.strat.off {
+  opacity: 0.62;
+}
+.strat .icon {
+  position: absolute;
+  bottom: 5px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  color: var(--secondary);
+}
+.strat:hover .icon,
+.strat:focus-within .icon {
+  opacity: 1;
+}
+.strat .icon i {
+  width: 14px;
+  height: 14px;
+}
+@media (hover: none) {
+  .strat .icon {
+    opacity: 1;
+  }
+}
+.stratMain {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.stratMain:focus-visible {
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.stratLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.stratLine b {
+  font-weight: 450;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--secondary);
+}
+.strat.focus .stratLine b {
+  font-weight: 520;
+}
+.strat.focus .stratLine b,
+.strat:hover .stratLine b {
+  color: var(--ink);
+}
+.stratLine > span {
+  flex: none;
+}
+.check {
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
+  background: color-mix(in srgb, var(--swatch) 12%, transparent);
+  color: var(--swatch);
+  border: 1px solid color-mix(in srgb, var(--swatch) 56%, transparent);
+  border-radius: 4px;
+  flex: none;
+}
+.check i[data-i] {
+  width: 11px;
+  height: 11px;
+}
+.off .check {
+  border-color: var(--swatch);
+  background: transparent;
+  color: transparent;
+}
+.railStats {
+  display: block;
+  width: 100%;
+  height: clamp(26px, 3.75vh, 42px);
+  color: var(--swatch);
+}
+.miniTrace {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.76;
+}
+.strat.focus .miniTrace,
+.strat:hover .miniTrace {
+  opacity: 1;
+}
+#chosenRule {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--secondary);
+}
+#chosenRule .row {
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+#chosenRule .row b {
+  color: var(--ink);
+  font-size: 14px;
+}
+#chosenRule .link {
+  font-size: 12px;
+  gap: 5px;
+}
+#chosenRule i {
+  width: 14px;
+  height: 14px;
+}
+#chosenRule p {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0 0;
+  min-width: 0;
+  line-height: 1.7;
+}
+#chosenRule p span:first-child {
+  flex: none;
+}
+#chosenRule p span + span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#riskView {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 clamp(152px, 23vh, 258px);
+  min-height: 144px;
+  margin-block: 12px 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.riskHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.riskHead h3 {
+  font-size: 14px;
+}
+.riskHead span {
+  font-size: 12px;
+  color: var(--secondary);
+}
+#riskPlot {
+  flex: 1;
+  position: relative;
+  color: var(--caption);
+  font: 12px/1.2 var(--figures);
+}
+.riskGrid {
+  position: absolute;
+  inset: 18px 12px 29px 52px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(to right, transparent 49.7%, var(--grid) 49.7% 50.3%, transparent 50.3%),
+    linear-gradient(to bottom, transparent 49.6%, var(--grid) 49.6% 50.4%, transparent 50.4%);
+}
+.riskZero {
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+}
+.riskY,
+.riskX {
+  position: absolute;
+  white-space: nowrap;
+}
+.riskY {
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+.riskX {
+  top: calc(100% + 9px);
+}
+.riskX.left {
+  transform: translateX(-36%);
+}
+.riskX.middle {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.riskX.right {
+  right: -8px;
+}
+.riskPoint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+.riskPoint i {
+  width: 8px;
+  height: 8px;
+  display: block;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.riskPoint.stacked i {
+  width: 11px;
+  height: 11px;
+}
+.riskPoint[aria-pressed='true'],
+.riskPoint.reading,
+.riskPoint:focus-visible {
+  z-index: 1;
+}
+.riskPoint[aria-pressed='true'] i,
+.riskPoint.reading i,
+.riskPoint:focus-visible i {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--swatch);
+}
+#riskReadout {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 2;
+  padding: 8px 10px;
+  pointer-events: none;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--subtleSurface);
+  box-shadow: var(--elevation);
+  border-radius: var(--small-r);
+}
+#riskReadout.above {
+  top: 4px;
+  bottom: auto;
+}
+#riskReadout span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#riskReadout span + span {
+  color: var(--secondary);
+  margin-top: 4px;
+}
+
+/* The legend overlays the price plot. Performance legends stay in the
+   shell's normal flow and scroll when many strategies are visible. */
+.chartCard {
+  position: relative;
+}
+.chartCard.large {
+  position: fixed;
+  inset: 12px;
+  z-index: 9;
+  box-shadow: 0 0 0 110vmax var(--veil);
+}
+.chartTitle {
+  padding: 0 var(--inline);
+}
+.chartTitle .tabs {
+  gap: 24px;
+}
+#chartTabs .active:after {
+  bottom: 5px;
+  height: 1px;
+  background: var(--green);
+  border: none;
+}
+#chartTabs .active i {
+  color: var(--accentInk);
+}
+#chartTabs i {
+  width: 16px;
+  height: 16px;
+}
+.candleTools {
+  gap: 16px;
+}
+#chartOptions:empty {
+  display: none;
+}
+#periodButtons,
+#chartOptions .seg {
+  height: 32px;
+}
+#periodButtons button,
+#chartOptions .seg button {
+  font-size: 12px;
+  flex: auto;
+  padding-inline: 12px;
+}
+#periodButtons .aggregated {
+  color: var(--accentInk);
+}
+#indicatorButton,
+.toolSwitch {
+  height: 32px;
+  font-size: 14px;
+  gap: 7px;
+  color: var(--secondary);
+}
+#indicatorButton i {
+  width: 15px;
+  height: 15px;
+}
+#indicatorButton i:last-child {
+  width: 12px;
+}
+#indicatorButton.hasOverlay {
+  color: var(--accentInk);
+}
+#markToggle {
+  padding-inline: 6px;
+  border-radius: var(--small-r);
+}
+#markToggle:hover {
+  color: var(--ink);
+  background: var(--surface-1);
+}
+#markToggle::after {
+  content: '';
+  border-radius: 999px;
+  width: 21px;
+  height: 12px;
+  background: radial-gradient(circle 4px at 6px 50%, var(--secondary) 95%, transparent) var(--surface-3);
+}
+#markToggle[aria-pressed='true']::after {
+  background: radial-gradient(circle 4px at calc(100% - 6px) 50%, var(--accentInk) 95%, transparent)
+    color-mix(in srgb, var(--green) 26%, transparent);
+}
+.chartStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-inline: 8px;
+}
+.chartShell {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.chartHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  overflow: auto;
+  flex-wrap: wrap;
+  max-height: 28%;
+  padding: 4px 12px 8px;
+}
+.legend {
+  max-width: 210px;
+}
+.legend b {
+  font-size: 18px;
+}
+.isPrice .chartHeading {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 8px;
+  display: block;
+  max-width: calc(100% - 94px);
+  max-height: none;
+  pointer-events: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  overflow: visible;
+  background: color-mix(in srgb, var(--paper) 42%, transparent);
+}
+.isPrice .chartHeading:has(.quoteDetails) {
+  background: color-mix(in srgb, var(--paper) 89%, transparent);
+}
+.priceLine {
+  display: flex;
+  gap: 4px 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  line-height: 1.6;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.priceLine strong {
+  font: 500 14px var(--figures);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.priceLine b {
+  font-size: 14px;
+  color: var(--ink);
+}
+.priceLine > span {
+  white-space: nowrap;
+}
+.priceLine .priceValue b {
+  margin-left: 6px;
+}
+.priceLine small {
+  font-feature-settings: normal;
+  color: var(--secondary);
+  font-size: 12px;
+  margin-left: 2px;
+}
+.priceLine .candleDate {
+  color: var(--secondary);
+}
+.priceLine .changeDay {
+  font-size: 14px;
+}
+.quoteDetails {
+  margin-top: 2px;
+  gap: 2px 14px;
+}
+.quoteDetails b {
+  font-size: 12px;
+}
+#tip {
+  font-variant-numeric: tabular-nums;
+}
+#tip .moreFills,
+#tip .fillInfo {
+  margin-top: 8px;
+  padding-top: 3px;
+  border-top: 1px solid var(--line);
+}
+#tip .tipRow:first-child {
+  margin-top: 3px;
+}
+.token .dot,
+#tip .fillInfo .dot {
+  width: 17px;
+  height: 17px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--swatch);
+  border-radius: 3px;
+  color: var(--swatch);
+  background: var(--buyPaper);
+  font: 650 11.5px/1 var(--figures);
+}
+.token.sell .dot,
+#tip .fillInfo.sell .dot {
+  background: var(--sellPaper);
+}
+#tip .fillInfo.targeted .dot {
+  color: var(--paper);
+  background: var(--swatch);
+}
+#tip .fillInfo .tipRow:first-child span {
+  color: var(--ink);
+}
+#chartHint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  box-shadow: 0 2px 12px var(--shade);
+  color: var(--secondary);
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--small-r);
+  white-space: nowrap;
+}
+.navigator {
+  height: var(--nav-h);
+  flex: none;
+  margin: 4px 16px 0;
+}
+.chartFoot {
+  flex: none;
+  min-height: var(--foot-h);
+  padding: 0 var(--inline);
+  gap: 8px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+.chartFoot .subtle {
+  font-size: 12px;
+  padding: 4px 6px;
+}
+.chartFoot .toResults {
+  margin-left: 8px;
+  color: var(--secondary);
+}
+.chartFoot .toResults:hover {
+  color: var(--accentInk);
+  text-decoration: none;
+}
+#visibleRange {
+  font: 12px var(--figures);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+#hourNote {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.gapFlag,
+.formingHint {
+  color: var(--gold);
+}
+.gapFlag:hover {
+  text-decoration: underline;
+}
+.hoursMode .chartFoot {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+:root[data-theme='light'] .workspace > .card,
+:root[data-theme='light'] #results {
+  box-shadow: 0 2px 6px var(--shade);
+}
+
+@media (max-height: 839px) {
+  :root {
+    --top-h: 48px;
+    --summary-h: 72px;
+    --toolbar-h: 48px;
+    --nav-h: 22px;
+    --foot-h: 32px;
+    --gutter: 12px;
+  }
+  .strat {
+    padding-block: 8px;
+    margin-bottom: 2px;
+  }
+  .stratMain {
+    gap: 3px;
+  }
+  #riskView {
+    margin-block: 8px 12px;
+    padding-top: 10px;
+    min-height: 124px;
+    flex-basis: clamp(144px, 23vh, 184px);
+  }
+  #chosenRule {
+    padding-top: 10px;
+  }
+  #chosenRule p {
+    margin: 2px 0 0;
+  }
+  #chosenRule .row {
+    margin-bottom: 5px;
+  }
+  .rail {
+    padding-bottom: 12px;
+  }
+}
+@media (max-height: 700px) {
+  :root {
+    --top-h: 44px;
+    --summary-h: 64px;
+    --toolbar-h: 44px;
+    --nav-h: 20px;
+    --foot-h: 28px;
+    --gutter: 8px;
+  }
+  .rail {
+    padding-bottom: 8px;
+  }
+  .strat {
+    padding-block: 6px;
+    margin-bottom: 1px;
+  }
+  .railStats {
+    height: 26px;
+  }
+  .strat .icon {
+    bottom: 2px;
+  }
+  #chosenRule {
+    padding-top: 8px;
+  }
+  #chosenRule p {
+    line-height: 1.4;
+  }
+  #riskView {
+    flex-basis: 130px;
+    min-height: 110px;
+    margin-block: 4px 8px;
+    padding-top: 8px;
+  }
+}
+@media (max-height: 620px) and (min-width: 771px) {
+  #chosenRule p {
+    display: none;
+  }
+  #chosenRule .row {
+    margin: 0;
+  }
+}
+
+/* A compact layout retains the same three rows down to the desktop minimum.
+   Controls that need more space expand in the same flyouts. */
+@media (max-width: 1440px) {
+  .brand {
+    margin-right: 10px;
+  }
+  .topbar {
+    gap: 6px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 1400px) {
+  #configButton.longCapital .configCapital {
+    display: none;
+  }
+}
+@media (max-width: 1350px) {
+  nav [data-do='templates'] {
+    display: none;
+  }
+  .ticker {
+    padding-inline: 8px;
+  }
+  .markets {
+    gap: 8px;
+  }
+  .summaryBar {
+    gap: 20px;
+  }
+  #performance {
+    gap: 12px;
+  }
+  #configButton {
+    gap: 6px;
+  }
+  .runControls {
+    gap: 8px;
+  }
+}
+@media (max-width: 1220px) {
+  #quoteTape {
+    gap: 0;
+  }
+  .tickerQuote,
+  .ticker {
+    gap: 5px;
+  }
+  #configSummary .configCapital {
+    display: none;
+  }
+  .perfMinor {
+    min-width: 124px;
+  }
+  #configButton {
+    padding-inline: 10px;
+  }
+  .run {
+    padding-inline: 12px;
+  }
+  .summaryBar {
+    gap: 16px;
+  }
+  .railTitle,
+  .chartTitle {
+    gap: 8px;
+  }
+  #hourNote > span:not(.formingHint) {
+    display: none;
+  }
+}
+@media (max-width: 1130px) {
+  :root {
+    --inline: 12px;
+    --gutter: 12px;
+  }
+  .topbar {
+    gap: 4px;
+  }
+  nav {
+    margin-inline: 4px;
+  }
+  .brand {
+    gap: 6px;
+    margin-right: 4px;
+  }
+  .tapeLabel {
+    font-size: 0;
+  }
+  .tapeLabel::before {
+    content: '报价';
+    font-size: 12px;
+  }
+  .workspace {
+    grid-template-columns: 242px minmax(0, 1fr);
+  }
+  .perfMinor {
+    display: none;
+  }
+  .candleTools {
+    gap: 10px;
+  }
+  .chartTitle .tabs {
+    gap: 18px;
+  }
+  .chartFoot {
+    gap: 4px;
+  }
+  #visibleRange span + span {
+    display: none;
+  }
+  #configSummary .configCapital {
+    display: inline;
+  }
+}
+@media (min-width: 771px) and (max-width: 1200px) {
+  .ticker,
+  .tickerQuote strong {
+    font-size: 13px;
+  }
+  .tickerSymbol {
+    width: 28px;
+  }
+  .ticker,
+  .tickerQuote {
+    gap: 4px;
+  }
+  .ticker {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 1070px) {
+  .brand strong {
+    font-size: 18px;
+  }
+  #configSummary .configCapital {
+    display: none;
+  }
+  nav #openResearch span {
+    display: none;
+  }
+  #openResearch {
+    width: 30px;
+  }
+  .chartTitle .tabs {
+    gap: 15px;
+  }
+  #periodButtons button {
+    padding-inline: 9px;
+  }
+  .chartFoot {
+    gap: 2px;
+  }
+  .hoursMode #visibleRange {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .hoursMode .chartFoot {
+    flex-wrap: nowrap;
+  }
+  .hoursMode #hourNote {
+    white-space: nowrap;
+    gap: 6px;
+  }
+  #chartTabs i,
+  #indicatorButton i:first-child {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .topbar {
+    gap: 3px;
+  }
+  .topline,
+  .configDates {
+    display: none;
+  }
+  #configSummary .configCapital {
+    display: inline;
+  }
+  .ticker {
+    padding-inline: 4px;
+  }
+  .tickerQuote em {
+    font-size: 12px;
+  }
+  .topbar .icon,
+  #openResearch {
+    width: 28px;
+  }
+  #sourceStatus {
+    padding-inline: 8px;
+  }
+  .strat {
+    padding-inline: 8px;
+    gap: 7px;
+  }
+  .strat .icon {
+    left: 2px;
+  }
+  .workspace {
+    grid-template-columns: 226px minmax(0, 1fr);
+  }
+  .candleTools {
+    gap: 8px;
+  }
+  #chartTabs .active:after {
+    bottom: 4px;
+  }
+  .chartTitle .tabs {
+    gap: 14px;
+  }
+  #periodButtons button {
+    padding-inline: 8px;
+  }
+  #performance {
+    gap: 10px;
+  }
+  .comparison {
+    width: 140px;
+  }
+  .summaryBar {
+    gap: 12px;
+    padding-inline-start: 8px;
+  }
+  .chartFoot .toResults {
+    margin-left: 4px;
+  }
+  .chartFoot .subtle {
+    padding-inline: 4px;
+  }
+  .chartFoot #visibleRange {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chartFoot button {
+    flex: none;
+  }
+  .perfFocus {
+    max-width: 148px;
+  }
+}
+@media (min-width: 771px) and (max-width: 955px) {
+  .ticker:not(.active) em {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  :root {
+    --inline: 12px;
+    --gutter: 8px;
+  }
+  .topbar {
+    gap: 2px;
+  }
+  .tapeLabel {
+    display: block;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .ticker {
+    gap: 4px;
+  }
+  .markets {
+    gap: 6px;
+  }
+  #indicatorButton {
+    padding-inline: 2px;
+  }
+  #indicatorButton i:last-child {
+    display: none;
+  }
+  .chartTitle .tabs {
+    gap: 12px;
+  }
+  .chartTitle {
+    gap: 6px;
+  }
+  #periodButtons button {
+    padding-inline: 7px;
+  }
+  .run {
+    padding-inline: 10px;
+  }
+  #configSummary .configCapital {
+    display: none;
+  }
+  #markToggle {
+    padding-inline: 3px;
+  }
+  #markToggle,
+  #indicatorButton {
+    font-size: 12px;
+  }
+  .chartFoot {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .benchRow {
+    gap: 4px;
+  }
+  .riskHead span {
+    font-size: 11px;
+  }
+  .railTitle {
+    gap: 4px;
+  }
+}
+@media (max-width: 825px) {
+  .ticker em,
+  .topbar .tapeLabel {
+    display: none;
+  }
+  .workspace {
+    grid-template-columns: 214px minmax(0, 1fr);
+  }
+  .perfFocus {
+    max-width: 145px;
+  }
+  .comparison {
+    width: 136px;
+  }
+  .stratLine {
+    font-size: 12px;
+  }
+  .riskHead span {
+    font-size: 0;
+  }
+  .riskHead span::after {
+    content: '总收益 ↑';
+    font-size: 12px;
+  }
+  .chartTitle {
+    gap: 4px;
+  }
+  .candleTools {
+    gap: 6px;
+  }
+  #periodButtons button {
+    padding-inline: 5px;
+  }
+}
+@media (max-height: 620px) and (min-width: 771px) {
+  :root {
+    --gutter: 6px;
+    --top-h: 40px;
+    --summary-h: 56px;
+    --toolbar-h: 40px;
+    --nav-h: 18px;
+    --foot-h: 26px;
+  }
+  .workspace {
+    min-height: 0;
+    height: max(390px, calc(100dvh - 103px));
+  }
+  .navigator {
+    margin-top: 2px;
+  }
+  .topbar .icon,
+  #strategyMenu,
+  .brand svg {
+    width: 26px;
+    height: 26px;
+  }
+  .perfFocus b {
+    font-size: 25px;
+  }
+  .strat {
+    padding-block: 5px;
+  }
+}
+@media (max-height: 570px) and (min-width: 771px) {
+  .workspace {
+    height: max(390px, calc(100dvh - 99px));
+  }
+  .navigator {
+    margin-top: 0;
+  }
+}
+@media (max-width: 770px) {
+  .topbar {
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 6px 0 4px;
+    gap: 4px;
+  }
+  .topbar .tapeLabel,
+  .topline {
+    display: none;
+  }
+  .markets {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+  }
+  #quoteTape {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .topbar #sourceStatus span,
+  nav #openResearch span {
+    display: inline;
+  }
+  nav #openResearch {
+    width: auto;
+    font-size: 12px;
+  }
+  .ticker,
+  .ticker:not(.active) em {
+    display: flex;
+  }
+  .ticker {
+    height: 34px;
+    justify-content: center;
+    padding-inline: 3px;
+  }
+  .tickerQuote {
+    gap: 4px;
+  }
+  .tickerSymbol {
+    width: auto;
+  }
+  .summaryBar {
+    height: auto;
+    flex-direction: column-reverse;
+    gap: 10px;
+    padding: 10px 4px 12px;
+  }
+  .runControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #configSummary .configCapital,
+  #configSummary .configDates {
+    display: inline;
+  }
+  .run {
+    height: 34px;
+    font-size: 13px;
+  }
+  #configButton {
+    height: 34px;
+  }
+  #performance {
+    width: 100%;
+    gap: 10px;
+  }
+  .perfFocus b {
+    font-size: 24px;
+  }
+  .perfItem b {
+    font-size: 16px;
+  }
+  .perfFocus {
+    max-width: 145px;
+  }
+  .comparison {
+    width: 30%;
+  }
+  .workspace {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .rail {
+    padding: 0 12px 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    order: 2;
+  }
+  #riskView {
+    height: 196px;
+    margin-top: 10px;
+    padding-top: 12px;
+  }
+  .strats {
+    min-height: 0;
+    max-height: 268px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-inline: -4px;
+  }
+  .strat {
+    margin: 0;
+  }
+  .strat .icon {
+    opacity: 1;
+  }
+  .railTitle {
+    height: 44px;
+    gap: 12px;
+  }
+  .chartCard:not(.large) {
+    height: max(436px, 64dvh);
+  }
+  .chartTitle {
+    height: 46px;
+    gap: 8px;
+  }
+  .chartTitle .tabs {
+    gap: 20px;
+  }
+  #periodButtons button {
+    padding-inline: 9px;
+  }
+  .candleTools {
+    gap: 12px;
+  }
+  .chartFoot {
+    padding-inline: 10px;
+    min-height: 32px;
+  }
+  .chartFoot .subtle {
+    padding: 4px;
+  }
+  .chartHeading {
+    gap: 4px 14px;
+  }
+  .legend b {
+    font-size: 15px;
+  }
+  .chartCard.large {
+    inset: 4px;
+  }
+  .priceLine {
+    gap: 2px 9px;
+    line-height: 1.42;
+  }
+  .priceLine .candleDate {
+    white-space: normal;
+  }
+  .priceLine b,
+  .priceLine strong,
+  .priceLine .changeDay {
+    font-size: 13px;
+  }
+  .isPrice .chartHeading {
+    max-width: calc(100% - 78px);
+    left: 4px;
+    top: 2px;
+  }
+  .chartStage {
+    margin-inline: 3px;
+  }
+}
+@media (max-width: 620px) {
+  .ticker {
+    height: 52px;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tickerQuote {
+    font-size: 12px;
+  }
+  .ticker,
+  .ticker em {
+    font-size: 12px;
+  }
+  .ticker em {
+    display: inline;
+  }
+  .comparison {
+    display: none;
+  }
+  #configSummary .configCapital {
+    display: none;
+  }
+  .chartTitle {
+    gap: 4px;
+  }
+  .chartTitle .tabs {
+    gap: 14px;
+  }
+  .candleTools {
+    gap: 8px;
+  }
+  #periodButtons button {
+    padding-inline: 6px;
+  }
+  .topbar #sourceStatus span {
+    display: none;
+  }
+  .chartFoot .toResults {
+    margin-inline: 0;
+  }
+  .strat {
+    padding: 7px;
+  }
+  .strat .icon {
+    bottom: 3px;
+  }
+}
+@media (max-width: 540px) {
+  .chartTitle:has(#candleTools:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 36px 36px;
+    height: 78px;
+    gap: 1px;
+  }
+  .chartTitle .tabs {
+    gap: 20px;
+  }
+  #candleTools {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+  }
+  #periodButtons {
+    height: 30px;
+  }
+  #periodButtons button {
+    padding-inline: 8px;
+  }
+  .tickerQuote,
+  .ticker:not(.active) .tickerQuote {
+    flex-direction: column;
+    gap: 0;
+  }
+  .ticker {
+    height: 56px;
+    gap: 0;
+  }
+  nav #openResearch span {
+    display: none;
+  }
+  #openResearch {
+    width: 28px;
+  }
+  .perfItem b {
+    font-size: 14px;
+  }
+  .perfFocus {
+    max-width: 138px;
+  }
+  #performance {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .perfFocus b {
+    font-size: 22px;
+  }
+  .perfFocus > span {
+    gap: 4px;
+  }
+  .comparison {
+    display: grid;
+    width: 100%;
+    order: 5;
+    grid-template-columns: 1fr;
+  }
+  .benchRow {
+    gap: 8px;
+  }
+  #configButton {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  #configSummary {
+    gap: 4px;
+  }
+  #configSummary span:before {
+    margin-right: 4px;
+  }
+  .chartFoot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    padding: 4px 8px;
+  }
+  .hoursMode .chartFoot {
+    flex-wrap: wrap;
+  }
+  .chartFoot #visibleRange {
+    flex: auto;
+  }
+  #hourNote {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  #chartTabs .active:after {
+    bottom: 1px;
+  }
+  .chartFoot .push {
+    display: none;
+  }
+  .chartFoot .subtle {
+    height: 26px;
+  }
+  .chartFoot button.toResults {
+    margin-left: 6px;
+  }
+  .strats {
+    grid-template-columns: 1fr;
+  }
+  #tip {
+    padding: 8px 10px;
+  }
+  #tip .tipRow {
+    gap: 8px;
+  }
+  .isPrice .chartHeading {
+    padding: 3px 5px;
+  }
+  .priceLine small {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .chartTitle {
+    padding: 0 8px;
+  }
+  #configButton > i:last-child,
+  .perfSharpe {
+    display: none;
+  }
+  .run {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .runControls {
+    gap: 4px;
+  }
+  #configSummary .configDates {
+    max-width: 116px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #periodButtons button {
+    padding-inline: 6px;
+  }
+  #periodButtons button.aggregated {
+    padding-inline: 4px;
+  }
+  .flyout {
+    padding: 12px;
+  }
+  .dates {
+    gap: 6px;
+  }
+  .dates input[type='date'] {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  #periods button {
+    padding-inline: 2px;
+  }
+  .perfFocus {
+    max-width: 145px;
+  }
+  .chartTitle .tabs {
+    gap: 16px;
+  }
+}
+@media (max-width: 365px) {
+  #indicatorButton span,
+  #markToggle span {
+    display: none;
+  }
+  #indicatorButton i:first-child {
+    display: flex;
+  }
+  #indicatorButton,
+  #markToggle {
+    width: 30px;
+  }
+  #configSummary .configDates {
+    max-width: 103px;
+  }
+  #configButton i {
+    display: none;
+  }
+  #chartOptions b {
+    display: none;
+  }
+  .tickerQuote strong {
+    font-size: 12px;
+  }
+  .dates {
+    grid-template-columns: 1fr;
+  }
+}
+
+.riskGrid:has(.reading)::before,
+.riskGrid:has(.reading)::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.riskGrid:has(.reading)::before {
+  top: var(--y);
+  width: var(--x);
+  border-top: 1px dashed var(--edge);
+}
+.riskGrid:has(.reading)::after {
+  left: var(--x);
+  top: var(--y);
+  bottom: 0;
+  border-left: 1px dashed var(--edge);
+}
+.comparison {
+  grid-template-columns: 26px minmax(30px, 1fr) max-content;
+  column-gap: 8px;
+}
+.benchRow {
+  grid-column: 1/-1;
+  grid-template-columns: subgrid;
+}
+@media (max-width: 980px) {
+  .comparison {
+    column-gap: 4px;
+  }
+}

@@ -1,0 +1,5 @@
+# 截至昨日的前高和前低，均不包括今天
+前高 = REF(HHV(HIGH, 20), 1)
+前低 = REF(LLV(LOW, 10), 1)
+买入: CLOSE > 前高 且 VOL > VMA(20)
+卖出: CLOSE < 前低 或 PNL <= -8%

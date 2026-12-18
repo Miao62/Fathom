@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; worker-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>Fathom · 策略回测工作台</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Crect x='1' y='1' width='38' height='38' rx='10.5' fill='%23101d1d'/%3E%3Cpath d='M8.6 27.6C14.6 31.8 25.4 31.8 31.4 27.6' stroke='%234da78e' stroke-width='2.1' stroke-linecap='round' opacity='.78'/%3E%3Cpath d='M12.2 24V18.2' stroke='%2364bfa4' stroke-width='2.35' stroke-linecap='round' opacity='.8'/%3E%3Cpath d='M19.2 24V13' stroke='%2388e4c8' stroke-width='2.35' stroke-linecap='round'/%3E%3Cpath d='M26.2 24V16.4' stroke='%2374cfb3' stroke-width='2.35' stroke-linecap='round' opacity='.9'/%3E%3Ccircle cx='30.4' cy='11.2' r='1.9' fill='%23f2cc8c'/%3E%3C/svg%3E"
+    />
+    <script>
+      @@view.js@@
+    </script>
+    <style>
+      @@style.css@@
+      @@lab.css@@
+      @@terminal.css@@
+      @@composer.css@@
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="frame topbar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="10.5" fill="#101d1d" stroke="rgba(152,228,204,0.16)" stroke-width="0.85" />
+            <path d="M8.6 27.6C14.6 31.8 25.4 31.8 31.4 27.6" stroke="#4da78e" stroke-width="2.0" stroke-linecap="round" opacity="0.78" />
+            <path d="M12.2 24.0V18.2" stroke="#64bfa4" stroke-width="2.3" stroke-linecap="round" opacity="0.78" />
+            <path d="M19.2 24.0V13.0" stroke="#88e4c8" stroke-width="2.3" stroke-linecap="round" />
+            <path d="M26.2 24.0V16.4" stroke="#74cfb3" stroke-width="2.3" stroke-linecap="round" opacity="0.9" />
+            <circle cx="30.4" cy="11.2" r="1.85" fill="#f2cc8c" />
+          </svg><strong>Fathom</strong>
+        </div>
+        <div class="markets" role="group" aria-label="最新报价">
+          <span class="tapeLabel" title="报价可能延迟，悬停查看各品种时间">最新报价</span>
+          <div id="quoteTape"></div>
+        </div>
+        <div class="statusSlot">
+          <button class="subtle status" popovertarget="marketPanel" id="sourceStatus" aria-label="行情更新与来源"><i data-i="reset"></i><span></span><time></time></button>
+        </div>
+        <div id="marketPanel" class="flyout" popover role="dialog" aria-label="行情更新与来源">
+          <div class="flyHead"><h2>行情更新</h2><button class="icon" popovertarget="marketPanel" popovertargetaction="hide" aria-label="关闭行情设置"><i data-i="close"></i></button></div>
+          <div id="marketSummary"></div>
+          <label id="autoWrap" class="flyRow" hidden>自动更新
+            <select id="autoMarket" aria-label="自动更新行情间隔">
+              <option value="5">5 分钟</option><option value="15">15 分钟</option><option value="0">关闭</option>
+            </select>
+          </label>
+          <div class="flyFoot">
+            <button class="link" data-do="data">来源与计算口径<i data-i="right"></i></button>
+            <button id="refreshMarket" data-do="refreshMarket" class="btn sm accent" hidden title="联网更新报价、小时线和日线（Ctrl + R）">
+              <i data-i="reset"></i><span>更新行情</span>
+            </button>
+          </div>
+        </div>
+        <div class="push"></div>
+        <nav aria-label="研究工具">
+          <button id="openResearch" data-do="research" title="寻优与仿真" aria-label="寻优与仿真"><i data-i="layers"></i><span>寻优与仿真</span></button>
+          <button data-do="templates">规则模板</button>
+        </nav>
+        <span class="topline"></span>
+        <button class="icon" id="theme" data-do="theme" aria-label="切换外观" title="切换外观"></button>
+        <button class="icon" data-do="help" title="使用说明" aria-label="使用说明"><i data-i="help"></i></button>
+        <button class="icon" data-do="export" aria-label="保存与导出" title="保存与导出"><i data-i="download"></i></button>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="summaryBar" aria-label="回测概览">
+        <div id="performance" aria-label="所选策略全区间回测结果"></div>
+        <div class="runControls">
+          <button id="configButton" popovertarget="setup" aria-label="回测设置">
+            <i data-i="sliders"></i><span id="configSummary"></span><i data-i="chevron"></i>
+          </button>
+          <form id="setup" class="flyout" novalidate popover role="dialog" aria-label="回测设置">
+            <div class="flyHead">
+              <h2>回测设置</h2>
+              <button class="icon" type="button" popovertarget="setup" popovertargetaction="hide" aria-label="关闭回测设置"><i data-i="close"></i></button>
+            </div>
+            <label class="flyRow">回测频率
+              <select id="frequency" aria-label="回测频率" title="指标的周期以对应 K 线的根数计算">
+                <option value="day">日线回测</option><option value="hour">小时回测</option>
+              </select>
+            </label>
+            <div class="dateField">
+              <div class="dates">
+                <label>开始日期<input type="date" aria-label="开始日期" name="start" id="start" /></label>
+                <label>结束日期<input type="date" aria-label="结束日期" id="end" name="end" /></label>
+              </div>
+              <div class="seg" id="periods" aria-label="快捷回测区间"></div>
+            </div>
+            <label class="flyRow">初始资金
+              <span class="moneyInput"><span>$</span>
+                <input aria-label="初始资金" type="number" min="1" max="1000000000000" step="any" id="capital" />
+              </span>
+            </label>
+            <div id="configNote"></div>
+            <div class="flyFoot">
+              <button class="link cost" type="button" data-do="cost"><i data-i="sliders"></i>交易设置</button>
+              <button type="submit" class="btn sm accent">应用并回测</button>
+            </div>
+          </form>
+          <button type="submit" form="setup" class="btn run primary" title="运行回测（Ctrl + Enter）"><i data-i="play"></i>运行回测</button>
+        </div>
+      </section>
+      <div id="dirty" role="status" hidden></div>
+      <button id="labBackground" hidden data-do="research" aria-live="polite"></button>
+      <div class="workspace">
+        <aside class="card rail" aria-label="策略对比">
+          <div class="row railTitle">
+            <h2>对比策略 <span class="count" id="strategyCount"></span></h2>
+            <div class="push"></div>
+            <button data-do="toggleAll" id="toggleAll" class="link">全部显示</button>
+            <button class="icon" id="strategyMenu" popovertarget="newStrategy" title="新建策略（Ctrl + N 直接选条件）" aria-label="新建策略"><i data-i="plus"></i></button>
+            <div id="newStrategy" class="flyout" popover role="group" aria-label="新建策略">
+              <button id="composeStrategy" data-do="compose"><i data-i="sliders"></i>从规则新建<small>Ctrl + N</small></button>
+              <button id="create" data-do="new"><i data-i="code"></i>写公式</button>
+              <button data-do="templates"><i data-i="grid"></i>从模板添加</button>
+            </div>
+          </div>
+          <div class="strats" id="strats"></div>
+          <section id="riskView" aria-label="风险与收益">
+            <div class="riskHead"><h3>风险与收益</h3><span title="横轴为最大回撤，越靠右越接近零。纵轴是总收益。">回撤小、收益高 ↗</span></div>
+            <div id="riskPlot"></div>
+          </section>
+          <div id="chosenRule"></div>
+        </aside>
+        <section class="card chartCard" id="chartCard" aria-label="行情和回测图表">
+          <div class="row chartTitle">
+            <div class="tabs" id="chartTabs">
+              <button data-view="price" aria-label="行情 K 线"><i data-i="candles"></i>K 线</button>
+              <button data-view="return" aria-label="收益曲线">收益</button>
+              <button data-view="draw" aria-label="回撤对比">回撤</button>
+            </div>
+            <div class="push"></div>
+            <div class="row candleTools" id="candleTools" hidden>
+              <div class="seg" id="periodButtons" aria-label="K 线周期">
+                <button data-period="hour" title="1 小时 K 线并按小时回测">1H</button>
+                <button data-period="day" title="日 K 并按日线回测">日</button>
+                <button data-period="week" title="周 K，按日线回测">周</button>
+                <button data-period="month" title="月 K，按日线回测">月</button>
+              </div>
+              <button class="subtle" id="indicatorButton" popovertarget="indicatorPanel" title="指标与图表设置" aria-label="指标与图表设置"><i data-i="sliders"></i><span>指标</span><i data-i="chevron"></i></button>
+              <div id="indicatorPanel" class="flyout" popover role="dialog" aria-label="指标与图表设置">
+                <div class="flyHead">
+                  <h2>指标与图表设置</h2>
+                  <button class="icon" popovertarget="indicatorPanel" popovertargetaction="hide" aria-label="关闭图表设置"><i data-i="close"></i></button>
+                </div>
+                <div id="indicatorFields"></div>
+                <div class="flyRow">涨跌配色<button data-do="colors" id="colorToggle" class="subtle" title="切换 K 线和成交量的涨跌配色"></button></div>
+                <div class="flyRow chartRange">显示范围
+                  <div class="seg" aria-label="图中显示的 K 线根数">
+                    <button data-bars="30">30 根</button><button data-bars="60">60 根</button><button data-bars="120">120 根</button>
+                  </div>
+                </div>
+                <div class="flyRow">缩放
+                  <div class="row"><button class="icon" data-do="zoomOut" title="缩小" aria-label="缩小"><i data-i="minus"></i></button><button class="icon" data-do="zoomIn" title="放大" aria-label="放大"><i data-i="plus"></i></button></div>
+                </div>
+                <p class="chartGuide">滚轮缩放，拖动平移，双击查看全区间。</p>
+              </div>
+              <button data-do="marks" id="markToggle" class="toolSwitch" title="蓝框 B 买入，琥珀框 S 卖出。收盘判断信号，下一根开盘成交。" aria-label="买卖点，B 买入，S 卖出"><span>买卖点</span></button>
+            </div>
+            <div id="chartOptions" class="row"></div>
+            <button class="icon" data-do="expand" aria-label="放大图表" title="放大图表"><i data-i="expand"></i></button>
+          </div>
+          <div class="chartStage">
+            <div class="chartHeading" id="chartHeading"></div>
+            <div class="chartShell" id="chartShell">
+              <canvas id="plot" role="img" aria-label="交互式回测图，方向键查看逐日数据，滚轮缩放，拖动平移，双击复位" tabindex="0"></canvas>
+              <div id="tip" hidden></div>
+              <div id="chartHint" hidden>滚轮缩放 · 拖动平移 · 双击查看全区间</div>
+            </div>
+          </div>
+          <div class="navigator"><canvas id="navPlot" aria-label="拖动选区或两端调节显示范围"></canvas></div>
+          <div class="chartFoot">
+            <span id="visibleRange"></span>
+            <div id="hourNote" class="hourNote" hidden></div>
+            <div class="push"></div>
+            <button class="subtle" data-do="jump" id="jumpDay" title="定位到回测区间内的指定日期">日期定位</button>
+            <button class="subtle" data-do="latest" id="lastBars" title="回到最后一段，显示清晰的实体 K 线">最新</button>
+            <button class="subtle" data-do="fit" title="双击图表也可以查看全区间">全区间</button>
+            <button class="link toResults" data-do="toResults" title="查看回测表格">回测结果<i data-i="down"></i></button>
+          </div>
+        </section>
+      </div>
+      <section class="card results" id="results">
+        <div class="row resultNav">
+          <div class="tabs" id="resultTabs">
+            <button data-tab="compare">绩效对比</button
+            ><button data-tab="matrix" id="matrixTab">参数对比</button
+            ><button data-tab="years">年度收益</button><button data-tab="months">月度收益</button
+            ><button data-tab="trades">交易明细</button><button data-tab="daily">信号核对</button>
+          </div>
+          <div class="push"></div>
+          <button class="subtle toChart" data-do="toChart" aria-label="回到图表" title="回到图表"><i data-i="up"></i>回到图表</button>
+          <div id="resultSelect"></div>
+          <button class="subtle" data-do="csv" aria-label="导出当前表格 CSV" title="导出当前表格">
+            <i data-i="download"></i>CSV
+          </button>
+        </div>
+        <div id="detail"></div>
+        <div id="table" class="tableWrap"></div>
+        <div id="tableFoot" class="tableFoot"></div>
+      </section>
+      <footer>
+        <div id="runContext"></div>
+        <button data-do="data" class="link">行情来源与计算口径<i data-i="right"></i></button>
+      </footer>
+    </main>
+    <dialog id="composer" aria-labelledby="composeHeading">
+      <div class="dialogHeader">
+        <div class="headingIcon"><i data-i="sliders"></i></div>
+        <h2 id="composeHeading">新建策略</h2>
+        <span id="composeContext" class="badge"></span>
+        <div class="push"></div>
+        <button class="subtle" id="composeFormula" title="在公式编辑器中继续编辑这条策略"><i data-i="code"></i>切换到公式</button>
+        <button class="icon" id="composeClose" aria-label="关闭条件编辑器"><i data-i="close"></i></button>
+      </div>
+      <div class="composeBody">
+        <div id="composeFields">
+          <div class="row vName"><label for="composeName">策略名称</label>
+            <input id="composeName" autocomplete="off" maxlength="40" title="留空时会根据条件自动命名"/>
+            <button class="icon" id="composeUndo" aria-label="撤销修改" title="撤销修改"><i data-i="undo"></i></button>
+            <button class="icon" id="composeRedo" aria-label="重做修改" title="重做修改"><i data-i="redo"></i></button>
+          </div>
+          <div class="vPresetLine"><span>快速开始</span><div id="composePresets"></div></div>
+          <div id="composeRows"></div>
+          <div class="row vNotes"><label id="composeSyncWrap" title="同步买卖首行相同指标的周期，勾选时以买入为准"><input id="composeSync" type="checkbox"/>同步买卖周期</label>
+          <span>收盘判断信号，下一根 K 线开盘成交</span></div>
+          <div class="sweepTools">
+            <button id="compareParams" class="link" aria-controls="sweepSettings" aria-expanded="false" title="对比同一策略下的多组参数"><i data-i="layers"></i>对比多个参数值</button>
+            <span class="push"></span>
+            <details id="composeCodeWrap"><summary>查看生成的公式</summary><pre id="composeCode"></pre></details>
+          </div>
+          <div id="sweepSettings" hidden>
+            <div class="row sweepHead"><label for="sweepAxis">对比参数</label><select id="sweepAxis"></select><span class="push"></span><button id="sweepOff" class="link">取消对比</button></div>
+            <div class="sweepInputRow"><div id="sweepChosen"></div>
+              <div class="sweepEntry"><input id="sweepEntry" type="text" inputmode="decimal" autocomplete="off" maxlength="110" placeholder="添加数值" aria-label="自定对比值" title="输入一个数字或多个用逗号隔开的数值，回车添加"/><button id="sweepAdd" class="btn sm" title="添加对比值" aria-label="添加对比值"><i data-i="plus"></i></button></div>
+            </div>
+            <div id="sweepHints"></div>
+            <p id="sweepError" role="alert" hidden></p>
+          </div>
+        </div>
+        <section id="composePreview" aria-label="即时试算">
+          <div class="row vPreviewTitle"><i data-i="chart"></i><h3>即时试算</h3><span id="composeRange"></span></div>
+          <div id="composeStats" aria-live="polite"></div>
+          <p class="vCost" id="composeCost"></p>
+        </section>
+      </div>
+      <p id="composeAlert" role="alert" hidden></p>
+      <div class="dialogFoot">
+        <button class="subtle danger" id="composeRemove"><i data-i="trash"></i>移除策略</button>
+        <div class="push"></div>
+        <button class="btn" id="composeCancel">取消</button>
+        <button class="btn" id="composeCopy" title="保留原策略，添加调整后的副本进行对比"><i data-i="copy"></i>另存为新策略</button>
+        <button class="btn primary" id="composeRun" title="Ctrl + Enter">加入并回测</button>
+      </div>
+    </dialog>
+    <dialog id="operandPicker" aria-labelledby="operandHeading">
+      <div class="dialogHeader"><h2 id="operandHeading">选择指标</h2><div class="push"></div>
+        <button class="icon" id="operandClose" aria-label="关闭指标库"><i data-i="close"></i></button>
+      </div>
+      <label class="search"><i data-i="search"></i>
+        <input id="operandSearch" type="search" aria-label="搜索可选指标" placeholder="搜索指标，例如 均线、RSI、VIX" autocomplete="off" />
+      </label>
+      <div id="operandTabs"></div>
+      <div id="operandResults"></div>
+      <div id="operandHint"></div>
+    </dialog>
+    <dialog id="editor" class="editor">
+      <div class="dialogHeader">
+        <div class="headingIcon"><i data-i="code"></i></div>
+        <h2 id="editorTitle">新建规则</h2>
+        <span id="editorContext" class="badge"></span>
+        <div class="push"></div>
+        <button class="subtle" data-do="asConditions" id="asConditions" title="用条件面板继续编辑"><i data-i="sliders"></i>选条件</button>
+        <button class="subtle" data-do="help"><i data-i="help"></i>语法说明</button
+        ><button class="icon" data-do="closeEditor" aria-label="关闭编辑器"><i data-i="close"></i></button>
+      </div>
+      <div class="editorBody">
+        <section class="picker">
+          <div class="pickerTabs" id="pickerTabs">
+            <button data-pick="indicators">指标库 <span id="catalogCount"></span></button
+            ><button data-pick="templates">规则模板</button>
+          </div>
+          <label class="search"
+            ><i data-i="search"></i
+            ><input
+              type="search"
+              id="search"
+              aria-label="搜索指标或模板"
+              placeholder="搜索指标，如 均线、RSI"
+          /></label>
+          <div class="cats" id="cats"></div>
+          <div id="choices" class="choices"></div>
+          <div id="explain"></div>
+        </section>
+        <section class="codeArea">
+          <div class="field">
+            <label for="ruleName" class="lbl">策略名称</label
+            ><input id="ruleName" autocomplete="off" maxlength="40" placeholder="例如，趋势回调" />
+          </div>
+          <div class="ruleHeading row">
+            <label for="ruleCode">交易规则</label><span class="push"></span
+            ><button class="link" data-do="researchDraft" title="直接在寻优面板中试验当前草稿">参数寻优</button>
+            <button class="link" data-do="batch"><i data-i="layers"></i>多组参数</button
+            ><button class="link" data-do="resetCode">清空</button>
+          </div>
+          <div class="codeBox">
+            <div class="ops" id="ops"></div>
+            <div class="pad">
+              <div id="lineNumbers" aria-hidden="true"></div>
+              <textarea
+                id="ruleCode"
+                maxlength="4800"
+                spellcheck="false"
+                autocorrect="off"
+                autocapitalize="off"
+                wrap="off"
+                aria-label="交易规则公式"
+              ></textarea>
+            </div>
+          </div>
+          <div class="row editorHint">
+            <span>点击指标插入，也可粘贴或拖入 .txt</span><span class="push"></span
+            ><button data-do="loadSample" class="link">填入示例</button>
+          </div>
+          <div class="builder">
+            <div class="row builderTop">
+              <strong>拼一个条件</strong>
+              <div class="muted">选中左右输入框后，也可点指标填入</div>
+            </div>
+            <div class="builderFields">
+              <input id="lhs" value="CLOSE" aria-label="左侧指标" placeholder="左侧指标" />
+              <select id="operator" aria-label="比较方式">
+                <option>&gt;</option>
+                <option>&lt;</option>
+                <option>&gt;=</option>
+                <option>&lt;=</option>
+                <option>==</option>
+                <option>!=</option>
+                <option>上穿</option>
+                <option>下穿</option>
+              </select>
+              <input id="rhs" value="MA(200)" aria-label="右侧数值或指标" placeholder="数值或指标" />
+            </div>
+            <div class="row builderActions">
+              <select id="join" aria-label="条件连接方式">
+                <option value="且">且 AND</option>
+                <option value="或">或 OR</option>
+              </select>
+              <div class="push"></div>
+              <button class="btn sm" data-addto="buy">+ 买入条件</button
+              ><button class="btn sm" data-addto="sell">+ 卖出条件</button>
+            </div>
+          </div>
+          <div id="check" role="status"></div>
+        </section>
+      </div>
+      <div class="dialogFoot">
+        <button id="deleteGroup" data-do="deleteGroup" class="subtle danger">
+          <i data-i="trash"></i>移除策略</button
+        ><span class="push"></span> <button class="btn" data-do="closeEditor">取消</button
+        ><button class="btn" data-do="copyRule" id="copyRule">另存为新规则</button
+        ><button class="btn primary" data-do="saveRule" id="saveRule">加入并回测</button>
+      </div>
+    </dialog>
+    <dialog id="research" class="lab" aria-labelledby="labTitle">
+      <div class="dialogHeader labHeader">
+        <div class="headingIcon"><i data-i="layers"></i></div>
+        <h2 id="labTitle">寻优与仿真</h2>
+        <div class="labModes">
+          <button data-lmode="grid">参数寻优</button>
+          <button data-lmode="combo">组合搜索</button>
+          <button data-lmode="walk">滚动验证</button>
+          <button data-lmode="mc">蒙特卡洛</button>
+        </div>
+        <div class="push"></div>
+        <button class="subtle" id="labHelp" title="研究方法和计算口径"><i data-i="help"></i>方法说明</button>
+        <button class="icon" id="labHide" aria-label="返回工作台" title="返回工作台，运行中的任务会继续"><i data-i="close"></i></button>
+      </div>
+      <div id="labContext"></div>
+      <div class="labLayout">
+        <section class="labPanel" aria-label="研究设置">
+          <fieldset id="labConfig"></fieldset>
+          <div id="labError" hidden role="alert"></div>
+        </section>
+        <section class="labOutput" aria-label="研究结果">
+          <div id="labSummary"></div>
+          <div id="labTools"></div>
+          <div id="labResults"></div>
+          <div id="labChoice"></div>
+        </section>
+      </div>
+      <div class="labFooter">
+        <label class="labCPU">CPU 线程<select id="labThreads" title="计算线程上限"></select></label>
+        <div class="labProgress">
+          <div><strong id="labStatus" role="status"></strong><span id="labTiming"></span></div>
+          <progress id="labProgress" max="100" value="0" aria-label="研究进度"></progress>
+        </div>
+        <div class="labActions">
+          <button class="btn sm" id="labCheckpoint" hidden>保存进度</button>
+          <button class="btn danger" id="labStop" hidden>停止</button>
+          <button class="btn" id="labPause" hidden>暂停</button>
+          <button class="btn primary" id="labStart"><i data-i="play"></i><span>开始寻优</span></button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="modal" class="modal">
+      <div class="dialogHeader">
+        <h2 id="modalTitle"></h2>
+        <div class="push"></div>
+        <button aria-label="关闭窗口" class="icon" data-do="closeModal"><i data-i="close"></i></button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="dialogFoot" id="modalFoot"></div>
+    </dialog>
+    <input type="file" accept=".json,application/json" id="file" hidden />
+    <div id="toast" hidden role="status"></div>
+    <noscript>请在启用 JavaScript 的现代浏览器中打开这个本地文件。</noscript>
+    <template id="fontNotices">
+      <details class="typeNotices">
+        <summary>字体与许可</summary>
+        <p>数字和西文使用 IBM Plex Sans，中文使用 Noto Sans SC。内置的字体子集分别命名为 Fathom Figures 和 Fathom Han。缺少的字形由系统字体补齐。</p>
+        <details><summary>IBM Plex Sans · SIL OFL 1.1</summary><pre tabindex="0" lang="en">@@IBM-Plex-Sans-OFL.txt@@</pre></details>
+        <details><summary>Noto Sans SC · SIL OFL 1.1</summary><pre tabindex="0" lang="en">@@Noto-Sans-SC-OFL.txt@@</pre></details>
+      </details>
+    </template>
+    <script type="application/json" id="market">
+      @@market@@
+    </script>
+    <script type="application/json" id="intraday">
+      @@intraday@@
+    </script>
+    <script>
+      @@feed.js@@
+    </script>
+    <script>
+      @@live.js@@
+    </script>
+    <script id="src-catalog">
+      @@catalog.js@@
+    </script>
+    <script id="src-rules">
+      @@rules.js@@
+    </script>
+    <script id="src-indicators">
+      @@indicators.js@@
+    </script>
+    <script id="src-engine">
+      @@engine.js@@
+    </script>
+    <script>
+      @@candles.js@@
+    </script>
+    <script>
+      @@charts.js@@
+    </script>
+    <script id="src-research">
+      @@research.js@@
+    </script>
+    <script id="src-worker" type="text/plain">
+      @@research-worker.js@@
+    </script>
+    <script>
+      @@pool.js@@
+    </script>
+    <script>
+      @@lab-charts.js@@
+    </script>
+    <script>
+      @@lab.js@@
+    </script>
+    <script>
+      @@visual-rules.js@@
+    </script>
+    <script>
+      @@composer.js@@
+    </script>
+    <script>
+      @@app.js@@
+    </script>
+  </body>
+</html>

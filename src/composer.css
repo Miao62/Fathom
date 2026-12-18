@@ -1,0 +1,1586 @@
+/* Conditions and preview share a dialog but scroll independently on desktop. */
+#composer {
+  width: min(1120px, 96vw);
+  height: min(742px, 94dvh);
+  overflow: hidden;
+}
+#composer .dialogHeader,
+#composer .dialogFoot,
+#operandPicker .dialogHeader {
+  padding: 16px 24px;
+}
+.composeBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(306px, 31.6%, 369px);
+  flex: 1;
+  min-height: 0;
+}
+#composeFields,
+#composePreview {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-block: 14px 22px;
+}
+#composeFields {
+  padding: 22px 24px 23px;
+}
+#composePreview {
+  padding: 22px 22px 23px;
+  background: var(--surface-1);
+  border-left: 0;
+}
+.vName {
+  gap: 9px;
+}
+.vName label,
+.vPresetLine > span {
+  font-size: 12px;
+  color: var(--secondary);
+  flex: none;
+  min-width: 58px;
+}
+#composeName {
+  height: 37px;
+  flex: 1;
+  font-size: 14px;
+}
+.vName .icon + .icon {
+  margin-left: -6px;
+}
+.vPresetLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0 20px;
+}
+#composePresets,
+#operandTabs {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#composePresets button,
+#operandTabs button,
+.riskShortcuts button {
+  font-size: 12px;
+  color: var(--secondary);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: transparent;
+}
+#composePresets button:hover,
+#operandTabs button:hover,
+.riskShortcuts button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+#composePresets button.active,
+#operandTabs button.active {
+  background: var(--selected);
+  color: var(--accentInk);
+  border-color: var(--accentBorder);
+}
+#composeRows {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.composeBlock {
+  --direction: var(--green);
+  --directionBg: var(--mint);
+  border: none;
+  border-radius: 12px;
+  padding: 17px 18px 15px;
+  background: var(--surface-1);
+  --directionInk: var(--accentInk);
+}
+.composeBlock.sell {
+  --direction: var(--red);
+  --directionBg: var(--redSoft);
+  --directionInk: color-mix(in srgb, var(--red) 84%, var(--ink));
+}
+.blockHeading {
+  gap: 9px;
+  margin-bottom: 15px;
+}
+.vArrow {
+  border-radius: 50%;
+  background: var(--directionBg);
+  color: var(--direction);
+  display: inline-flex;
+  width: 27px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+}
+.vArrow i[data-i] {
+  width: 16px;
+  height: 16px;
+}
+.vArrow svg {
+  stroke-width: 1.75;
+}
+.blockHeading h3 {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.vJoin {
+  height: 31px;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--track);
+}
+.vJoin button {
+  height: 25px;
+  padding: 0 12px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 999px;
+}
+.vJoin button.active {
+  background: var(--activeTrack);
+  color: var(--directionInk);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--activeEdge);
+}
+.conditionRow {
+  margin-block: 9px;
+  padding: 3px 0;
+  position: relative;
+}
+.conditionRow.invalid {
+  background: var(--redSoft);
+  box-shadow: 0 0 0 4px var(--redSoft);
+  border-radius: 5px;
+}
+.rowCore {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vConnector {
+  color: var(--direction);
+  font-weight: 500;
+  width: 18px;
+  font-size: 13px;
+  flex: none;
+}
+.vConnector.first {
+  color: var(--caption);
+  font-weight: 500;
+}
+.vPart {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.vPart .vChoose,
+.rowCore select,
+.vValue,
+.rowOptions select {
+  border: 1px solid var(--line);
+  border-radius: var(--small-r);
+  height: 38px;
+  background: var(--field);
+  font-size: 13px;
+  color: var(--ink);
+  padding: 0 10px;
+}
+.vChoose {
+  justify-content: space-between;
+  flex: 1;
+  min-width: 75px;
+  gap: 6px;
+  text-align: left;
+  font-weight: 500;
+}
+.vChoose i[data-i] {
+  width: 13px;
+  height: 13px;
+  color: var(--quiet);
+}
+.vChoose span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vChoose:hover,
+.rowCore select:hover,
+.vValue:hover,
+.rowOptions select:hover {
+  border-color: var(--edge);
+  background: color-mix(in srgb, var(--field) 83%, var(--paper));
+}
+.vValue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  gap: 4px;
+  width: 69px;
+  flex: none;
+}
+.vValue:focus-within {
+  border-color: var(--green);
+  box-shadow: var(--focus-ring);
+}
+.vValue input:not([type='checkbox']) {
+  background: transparent;
+  height: auto;
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  padding: 0;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 500;
+  color: var(--ink);
+  border-radius: 0;
+}
+.vValue span,
+.vWhenNote {
+  color: var(--caption);
+  font-size: 12px;
+}
+.vValue.wideValue {
+  width: 92px;
+}
+.vPart:has(.vValue:nth-child(3)) .vValue {
+  width: 45px;
+  padding-inline: 4px;
+}
+.vPart:has(.vValue:nth-child(3)) .vChoose {
+  min-width: 66px;
+}
+.vPart:has(.vValue:nth-child(4)) .vValue {
+  width: 37px;
+}
+.vPart:has(.vValue:nth-child(3)) .vValue input:not([type='checkbox']) {
+  font-size: 13px;
+}
+.vPart:has(select) select {
+  max-width: 97px;
+  padding-inline: 6px;
+}
+.vPart:has(select) .vChoose {
+  min-width: 62px;
+}
+.vCompare {
+  flex: none;
+  width: 98px;
+}
+.vRowTools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.vRowTools .icon {
+  width: 28px;
+  height: 30px;
+}
+.vRowTools .icon i {
+  width: 16px;
+  height: 16px;
+}
+.vRowTools .icon.active {
+  background: var(--mint);
+  color: var(--green);
+}
+.vRowTools .vDelete:hover {
+  background: var(--redSoft);
+  color: var(--red);
+}
+.rowOptions {
+  margin: 9px 0 3px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--surface-1);
+  padding: 12px;
+  border-radius: 7px;
+  border: none;
+}
+.rowOptions select,
+.rowOptions .vValue {
+  height: 31px;
+  font-size: 12px;
+  padding-inline: 6px;
+}
+.rowOptions label {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.rowOptions > span {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.vWhenNote {
+  margin: 5px 0 0 25px;
+  display: block;
+  color: var(--green);
+}
+.vEmpty {
+  font-size: 13px;
+  padding: 15px 0;
+  text-align: center;
+  color: var(--secondary);
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.blockActions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+.blockActions .link {
+  font-size: 12.5px;
+  gap: 5px;
+  min-height: 28px;
+}
+.blockActions .link i {
+  width: 15px;
+}
+.riskShortcuts {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.riskShortcuts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 8px;
+  background: var(--surface-1);
+}
+.riskShortcuts i[data-i] {
+  width: 12px;
+  height: 12px;
+}
+.vNotes {
+  font-size: 12px;
+  color: var(--caption);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 1px;
+}
+#composeSyncWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  cursor: pointer;
+}
+#composeSync {
+  margin: 0;
+  height: 14px;
+  width: 14px;
+  cursor: pointer;
+}
+#composeCodeWrap {
+  margin: 12px 0 0;
+  color: var(--secondary);
+  font-size: 12px;
+}
+#composeCodeWrap summary {
+  color: var(--secondary);
+  font-weight: 500;
+}
+#composeCode {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.7 var(--code);
+  color: var(--ink);
+  background: var(--field);
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  margin: 8px 0 0;
+}
+
+.vPreviewTitle {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.vPreviewTitle i {
+  color: var(--green);
+}
+.vPreviewTitle h3 {
+  font-size: 15px;
+}
+#composeRange {
+  color: var(--caption);
+  font-size: 11px;
+  margin-left: auto;
+}
+#composeStats[aria-busy='true'] {
+  opacity: 0.64;
+}
+#composeStats {
+  transition: opacity var(--motion);
+}
+.vTotal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 25px 0 15px;
+}
+.vTotal > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  white-space: nowrap;
+}
+.vTotal > div > span,
+.vStatsGrid small {
+  font-size: 11.5px;
+  color: var(--secondary);
+  font-weight: 400;
+}
+.vTotal > div:last-child {
+  align-items: flex-end;
+}
+.vTotal strong {
+  font-size: 29px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.vTotal b {
+  font-size: 13px;
+  line-height: 33px;
+  font-weight: 500;
+}
+.vTrace {
+  width: 100%;
+  height: 122px;
+  display: block;
+}
+.vKeys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 11.5px;
+  color: var(--secondary);
+  margin: 8px 0 15px;
+}
+.vKeys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vKeys span:before {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
+}
+.vKeys span + span:before {
+  background: var(--blue);
+}
+.vStatsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0 19px;
+}
+.vStatsGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.vStatsGrid strong {
+  font-size: 17px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.vCaution {
+  font-size: 12px;
+  line-height: 1.65;
+  background: var(--warningBg);
+  color: var(--warning);
+  padding: 9px 11px;
+  border-radius: 7px;
+  margin-top: 12px;
+}
+.vReport {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 16px;
+}
+.vSentence {
+  display: flex;
+  gap: 10px;
+  line-height: 1.78;
+  color: var(--secondary);
+  font-size: 12.5px;
+}
+.vSentence > b {
+  color: var(--green);
+  flex: none;
+  font-weight: 500;
+}
+.vSentence + .vSentence > b {
+  color: var(--red);
+}
+.vSentence span {
+  overflow-wrap: anywhere;
+}
+.vCost {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--caption);
+  padding-bottom: 3px;
+}
+.vFailure {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 9px;
+  padding: 64px 12px;
+  color: var(--secondary);
+}
+.vFailure i {
+  color: var(--red);
+  width: 30px;
+  height: 30px;
+}
+.vFailure p {
+  font-size: 13px;
+}
+#composeAlert {
+  padding: 9px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--redSoft);
+  color: var(--red);
+  font-size: 13px;
+}
+#composeRun {
+  min-width: 142px;
+}
+#operandPicker {
+  width: min(568px, 94vw);
+  height: min(625px, 91dvh);
+  overflow: hidden;
+}
+#operandPicker .search {
+  margin: 15px 18px 11px;
+  flex: none;
+}
+#operandPicker .search input {
+  height: 100%;
+  font-size: 14px;
+}
+#operandTabs {
+  margin: 0 18px 10px;
+}
+#operandTabs button {
+  font-size: 12px;
+  padding: 4px 9px;
+}
+#operandResults {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  padding: 0 11px 9px;
+  overscroll-behavior: contain;
+}
+.operandOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 10px 13px;
+  text-align: left;
+  white-space: normal;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+.operandOption:hover {
+  background: var(--hover);
+}
+.operandOption.active {
+  background: var(--mint);
+}
+.operandOption strong {
+  font: 500 13px var(--code);
+  color: var(--green);
+  flex: none;
+  width: 82px;
+}
+.operandOption span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.operandOption b {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.operandOption small {
+  font-size: 12px;
+  color: var(--caption);
+}
+.operandOption i {
+  color: var(--green);
+  margin-left: auto;
+}
+#operandHint {
+  border-top: 1px solid var(--line);
+  padding: 12px 20px;
+  font-size: 12px;
+  color: var(--secondary);
+  flex: none;
+}
+/* Match the two-way condition operator to the rule, even when its colour is not the brand green. */
+.vJoin button:not(.active):hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .sell .vJoin button.active {
+  background: var(--redSoft);
+  box-shadow: inset 0 0 0 1px var(--redBorder);
+}
+:root[data-theme='light'] .composeBlock.sell {
+  --directionInk: var(--red);
+}
+#composeName:focus {
+  border-color: var(--accentBorder);
+  box-shadow: inset 0 -1px 0 var(--accentBorder);
+}
+.riskShortcuts button:hover {
+  background: var(--surface-3);
+}
+#composePresets button:not(.active):hover,
+#operandTabs button:not(.active):hover {
+  background-color: var(--surface-2);
+  color: var(--ink);
+}
+#composer .dialogFoot,
+#editor .dialogFoot {
+  gap: 12px;
+}
+#composer .dialogFoot .btn:not(.primary):not(#composeCopy) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--secondary);
+}
+#composer .dialogFoot .btn:not(.primary):hover {
+  background-color: var(--surface-2);
+  color: var(--ink);
+}
+#composeRows .vValue:focus-within {
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
+}
+.vPart .vChoose:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+  box-shadow: var(--focus-ring);
+}
+#composeStats .trialList button:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: -1px;
+}
+#composePreview .vReport {
+  overflow-wrap: anywhere;
+}
+
+@media (max-height: 800px), (max-width: 1100px) {
+  #composer {
+    height: 96dvh;
+    max-height: 96dvh;
+  }
+  #composeFields,
+  #composePreview {
+    padding: 14px 15px;
+  }
+  #composer .dialogHeader,
+  #composer .dialogFoot,
+  #operandPicker .dialogHeader {
+    padding: 10px 16px;
+    min-height: 50px;
+  }
+  #composer .dialogFoot .btn {
+    height: 35px;
+    font-size: 13px;
+  }
+  #composeRows {
+    gap: 11px;
+  }
+  .composeBlock {
+    padding: 12px 13px;
+  }
+  .vPresetLine {
+    margin: 12px 0 14px;
+  }
+  #composePresets button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .blockHeading {
+    margin-bottom: 10px;
+  }
+  .blockActions {
+    margin-top: 10px;
+  }
+  .vTotal {
+    margin: 15px 0 9px;
+  }
+  .vTotal strong {
+    font-size: 24px;
+  }
+  .vTrace {
+    height: 95px;
+  }
+  .vKeys {
+    margin: 6px 0 12px;
+  }
+  .vStatsGrid {
+    gap: 10px 12px;
+    padding: 12px 0;
+  }
+  .vReport {
+    margin: 13px 0;
+  }
+  .vNotes {
+    margin: 10px 0;
+  }
+}
+@media (max-width: 1030px) {
+  #composer {
+    width: 97vw;
+  }
+  .composeBody {
+    grid-template-columns: minmax(0, 1fr) 284px;
+  }
+  #composeFields,
+  #composePreview {
+    padding: 12px;
+  }
+  .rowCore {
+    gap: 5px;
+  }
+  .vPart .vChoose,
+  .rowCore select,
+  .vValue {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .vCompare {
+    width: 85px;
+  }
+  .vRowTools .icon {
+    width: 24px;
+  }
+  .vValue {
+    width: 58px;
+  }
+  .vValue.wideValue {
+    width: 77px;
+  }
+  .vChoose {
+    min-width: 64px;
+  }
+  .vValue input:not([type='checkbox']) {
+    font-size: 13px;
+  }
+  .riskShortcuts {
+    gap: 4px;
+  }
+  .riskShortcuts button {
+    padding: 4px 6px;
+  }
+  .vName label,
+  .vPresetLine > span {
+    min-width: 50px;
+  }
+  #composePresets button {
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 900px) {
+  .composeBody {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+  .vTotal b {
+    font-size: 12px;
+  }
+  .vTotal strong {
+    font-size: 22px;
+  }
+  .vKeys {
+    gap: 10px;
+  }
+  .rowCore {
+    gap: 6px;
+  }
+  .vConnector {
+    display: none;
+  }
+  .vConnector:not(.first) {
+    display: inline-flex;
+    width: 14px;
+  }
+  .vPart {
+    flex: 1 1 auto;
+  }
+  .vPart .vChoose {
+    gap: 3px;
+  }
+  .blockActions {
+    gap: 6px;
+  }
+  .vNotes {
+    font-size: 11px;
+  }
+  .vName,
+  .vPresetLine {
+    gap: 6px;
+  }
+  .vPresetLine > span {
+    display: none;
+  }
+  #composePresets {
+    gap: 5px;
+  }
+  .vPart .vChoose {
+    font-weight: 500;
+  }
+}
+@media (max-width: 790px) {
+  #composer {
+    top: 0;
+    width: 98vw;
+    max-height: 98dvh;
+  }
+  .composeBody {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #composeFields,
+  #composePreview {
+    overflow: visible;
+  }
+  #composePreview {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  #composeFields {
+    padding: 14px;
+  }
+  .vStatsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #composer .dialogFoot {
+    gap: 8px;
+  }
+  #composeRange {
+    font-size: 12px;
+  }
+  .vTotal > div > span {
+    font-size: 13px;
+  }
+  .vTotal {
+    margin: 12px 0;
+  }
+  .vTrace {
+    height: 125px;
+  }
+  .vNotes {
+    font-size: 12px;
+  }
+  .vPart .vChoose {
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  #composer .dialogHeader,
+  #composer .dialogFoot,
+  #operandPicker .dialogHeader {
+    padding: 9px 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #composer .dialogHeader h2,
+  #operandPicker .dialogHeader h2 {
+    font-size: 15px;
+  }
+  #composer .dialogHeader .headingIcon,
+  #composer .dialogFoot .btn i,
+  #composeRemove i {
+    display: none;
+  }
+  #composeName {
+    font-size: 13px;
+  }
+  #composer .dialogFoot .btn {
+    font-size: 12px;
+    padding: 0 9px;
+    min-width: 0;
+  }
+  #composeRemove,
+  #composeFormula {
+    gap: 4px;
+    font-size: 12px;
+    padding: 3px;
+  }
+  #composeFields {
+    padding: 10px;
+  }
+  .composeBlock {
+    padding: 10px;
+  }
+  .rowCore {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+  .rowCore .vConnector {
+    display: none;
+  }
+  .vPart {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .vPart .vChoose {
+    min-width: 63px;
+  }
+  .vPart .vChoose span {
+    font-size: 12px;
+  }
+  .vValue {
+    width: 63px;
+  }
+  .rowCore .vCompare {
+    grid-column: 2;
+    grid-row: 1;
+    width: 85px;
+  }
+  .vRowTools {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .vRowTools .icon {
+    width: 33px;
+  }
+  .rowCore:has(.vPart > :nth-child(3)) .vPart {
+    grid-column: 1 / -1;
+  }
+  .rowCore:has(.vPart > :nth-child(3)) .vCompare {
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+  }
+  .conditionRow + .conditionRow {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+  .rowOptions {
+    margin-left: 0;
+  }
+  .vStatsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blockHeading h3 {
+    font-size: 14px;
+  }
+  .vJoin button {
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+  .riskShortcuts {
+    margin-left: 0;
+  }
+  #composeAlert {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  #operandTabs {
+    margin: 0 12px 10px;
+  }
+  #operandPicker .search {
+    margin-inline: 12px;
+  }
+  .operandOption {
+    padding: 10px 6px;
+    gap: 8px;
+  }
+  .operandOption strong {
+    font-size: 12px;
+    width: 65px;
+  }
+}
+
+.riskLabel {
+  font-size: 13px;
+  text-align: center;
+  color: var(--secondary);
+}
+.riskCore .vPart select {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+.riskCore .vValue.wideValue {
+  width: 100%;
+}
+.riskCore .vValue.wideValue input:not([type='checkbox']) {
+  text-align: left;
+  padding-left: 4px;
+}
+.riskInput {
+  flex: 1 1 170px;
+}
+@media (min-width: 1031px) {
+  .rowCore:not(:has(.vPart > *:nth-child(3))) {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 98px minmax(0, 1fr) 58px;
+  }
+  .vRowTools {
+    grid-column: 5;
+  }
+}
+@media (max-width: 540px) {
+  .riskCore .riskLabel {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .riskCore .vPart select {
+    font-size: 12px;
+  }
+}
+
+/* Comparing values is optional, so a single rule stays compact. */
+.sweepTools {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.sweepTools #composeCodeWrap {
+  margin: 0;
+}
+.sweepTools #composeCodeWrap[open] {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+#compareParams {
+  font-size: 12.5px;
+  gap: 6px;
+}
+#compareParams i {
+  width: 15px;
+  height: 15px;
+}
+#sweepSettings {
+  background: var(--surface-1);
+  border: none;
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin: 12px 0 6px;
+  font-size: 12px;
+}
+.sweepHead {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.sweepHead label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.sweepHead .link {
+  font-size: 12px;
+}
+#sweepAxis {
+  height: 31px;
+  padding-inline: 8px;
+  font-size: 12px;
+  max-width: 65%;
+}
+.sweepInputRow,
+#sweepChosen,
+.sweepEntry,
+#sweepHints {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--caption);
+}
+.sweepInputRow {
+  margin: 10px 0;
+}
+#sweepChosen > span,
+#sweepChosen > button {
+  border: 1px solid transparent;
+  background: var(--mint);
+  color: var(--accentInk);
+  height: 29px;
+  padding: 0 9px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#sweepChosen > button:hover {
+  background: var(--redSoft);
+  border-color: var(--redBorder);
+  color: var(--red);
+}
+#sweepChosen i {
+  height: 12px;
+  width: 12px;
+}
+#sweepEntry {
+  width: 112px;
+  height: 30px;
+  padding-inline: 8px;
+  font-size: 12px;
+}
+#sweepAdd {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+#sweepHints {
+  color: var(--quiet);
+}
+#sweepHints button {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 4px 7px;
+  color: var(--secondary);
+  border-radius: 999px;
+  font-size: 12px;
+}
+#sweepHints button:hover {
+  color: var(--green);
+  border-color: var(--accentBorder);
+  background: var(--mint);
+}
+#sweepHints i {
+  width: 12px;
+  height: 12px;
+}
+.sweepCount {
+  margin-left: auto;
+}
+#sweepError {
+  margin-top: 7px;
+  color: var(--red);
+}
+.vValue.compared {
+  border-color: var(--accentBorder);
+  box-shadow: inset 0 -1px 0 var(--accentBorder);
+}
+.trialList {
+  position: relative;
+  max-height: 174px;
+  overflow: auto;
+  margin-top: 14px;
+  font-size: 12px;
+  scrollbar-width: thin;
+}
+.trialList > div,
+.trialList > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 0.62fr);
+  padding: 7px;
+  gap: 3px;
+  white-space: nowrap;
+  width: 100%;
+  align-items: center;
+  text-align: right;
+}
+.trialList > div {
+  z-index: 1;
+  position: sticky;
+  top: 0;
+  background: var(--subtleSurface);
+  font-size: 11px;
+  color: var(--secondary);
+}
+.trialList > * > :first-child {
+  text-align: left;
+}
+.trialList > * > * {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.trialList > button {
+  border-bottom: 1px solid var(--line);
+}
+.trialList > button:hover {
+  background: var(--hover);
+}
+.trialList > button:focus-visible {
+  outline-offset: -2px;
+}
+.trialList > button[aria-pressed='true'] {
+  background: var(--mint);
+  box-shadow: inset 1px 0 0 var(--green);
+}
+.trialList > button[aria-pressed='true'] b {
+  color: var(--green);
+}
+.trialList + .vTotal {
+  margin: 16px 0 12px;
+}
+@media (max-width: 920px) {
+  .trialList {
+    font-size: 11px;
+  }
+  .trialList > div,
+  .trialList > button {
+    padding: 6px 3px;
+  }
+}
+@media (max-width: 540px) {
+  .sweepTools {
+    gap: 6px;
+  }
+  #sweepSettings {
+    padding: 10px;
+  }
+  #sweepAxis {
+    max-width: 170px;
+  }
+  .sweepHead label {
+    display: none;
+  }
+}
+
+@media (min-width: 791px) and (min-height: 801px) {
+  #composer:has(.conditionRow + .conditionRow, .rowOptions:not([hidden]), #composeCodeWrap[open]) {
+    height: min(818px, 94dvh);
+  }
+  #composer:has(#sweepSettings:not([hidden])) {
+    height: min(856px, 94dvh);
+  }
+}
+
+/* Reserve space after the last editable row and the cost note. The footer
+   stays outside the two scrollports, including when the preview has many trials. */
+@media (min-width: 791px) {
+  #composeFields,
+  #composePreview {
+    scrollbar-color: var(--edge) transparent;
+  }
+  #composePreview:has(.trialList) .vStatsGrid {
+    padding-block: 14px;
+    row-gap: 12px;
+  }
+  #composePreview:has(.trialList) .vReport {
+    margin-block: 14px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .vPresetLine {
+    margin-block: 14px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .vNotes {
+    margin-block: 13px;
+  }
+  #sweepSettings {
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 791px) and (max-height: 890px) {
+  #composer:has(#sweepSettings:not([hidden])) .vTrace {
+    height: clamp(82px, calc(100dvh - 770px), 115px);
+  }
+  #composePreview:has(.trialList) .vStatsGrid {
+    padding-block: 10px;
+    row-gap: 10px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .vPresetLine {
+    margin-block: 9px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .vNotes {
+    margin-block: 10px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .composeBlock {
+    padding-block: 11px;
+  }
+  #sweepSettings {
+    margin-top: 9px;
+    padding-block: 10px;
+  }
+  .sweepInputRow {
+    margin-block: 8px;
+  }
+}
+@media (min-width: 791px) and (max-height: 870px) {
+  #composeRows {
+    gap: 11px;
+  }
+  .blockHeading {
+    margin-bottom: 10px;
+  }
+  .blockActions {
+    margin-top: 10px;
+  }
+  #composeFields,
+  #composePreview {
+    padding-block: 14px;
+  }
+  #composer .dialogHeader,
+  #composer .dialogFoot {
+    padding-block: 11px;
+  }
+  .vStatsGrid {
+    padding-block: 12px;
+    row-gap: 10px;
+  }
+  .vTotal {
+    margin: 14px 0 9px;
+  }
+  .vTrace {
+    height: 95px;
+  }
+  .vReport {
+    margin: 12px 0;
+  }
+  .trialList {
+    margin-top: 10px;
+  }
+  .trialList > button,
+  .trialList > div {
+    padding-block: 6px;
+  }
+  .trialList + .vTotal {
+    margin: 12px 0 7px;
+  }
+  #composePreview:has(.trialList) .vReport {
+    margin-block: 10px;
+  }
+}
+@media (min-width: 791px) and (max-height: 750px) {
+  #composer .dialogHeader,
+  #composer .dialogFoot {
+    padding-block: 10px;
+  }
+  #composeFields .vPresetLine {
+    margin-block: 10px;
+  }
+  #composeFields .composeBlock {
+    padding-block: 10px;
+  }
+  .blockHeading {
+    margin-bottom: 7px;
+  }
+  .conditionRow {
+    margin-block: 7px;
+    padding-block: 2px;
+  }
+  .blockActions {
+    margin-top: 7px;
+  }
+  .vPart .vChoose,
+  .rowCore select,
+  .vValue {
+    height: 35px;
+  }
+  #composeFields .vNotes {
+    margin-block: 9px;
+  }
+  .sweepTools {
+    margin-top: 9px;
+  }
+  .vStatsGrid strong {
+    font-size: 16px;
+  }
+  .vStatsGrid > div {
+    gap: 2px;
+  }
+  #composePreview:has(.trialList) .vStatsGrid {
+    padding-block: 9px;
+    row-gap: 7px;
+  }
+  .trialList > button,
+  .trialList > div {
+    padding-block: 5px;
+  }
+  .trialList + .vTotal {
+    margin: 10px 0 5px;
+  }
+  .vReport {
+    gap: 7px;
+  }
+  .vSentence {
+    line-height: 1.65;
+  }
+  .vKeys {
+    margin: 5px 0 10px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .vPresetLine {
+    margin-block: 8px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .composeBlock {
+    padding-block: 10px;
+  }
+  #composeFields:has(#sweepSettings:not([hidden])) .vNotes {
+    margin-block: 8px;
+  }
+  #sweepSettings {
+    margin-top: 8px;
+    padding-block: 9px;
+  }
+  .sweepInputRow {
+    margin-block: 6px;
+  }
+}
+@media (min-width: 791px) and (max-height: 715px) {
+  #composePreview:not(:has(.trialList)) .vTrace {
+    height: 80px;
+  }
+  #composer:has(#sweepSettings:not([hidden])) {
+    height: 97.5dvh;
+    max-height: 97.5dvh;
+  }
+  #sweepSettings {
+    margin-top: 7px;
+    padding-block: 8px;
+  }
+  #composer:has(#sweepSettings:not([hidden])) #composeFields {
+    padding-top: 10px;
+  }
+  #composer:has(#sweepSettings:not([hidden])) #composeName {
+    height: 32px;
+  }
+  #composer:has(#sweepSettings:not([hidden])) .vTrace {
+    height: 75px;
+  }
+  #composePreview:has(.trialList) .vReport {
+    margin-block: 8px;
+  }
+  #composePreview:has(.trialList) .vKeys {
+    margin-block: 4px 7px;
+  }
+}
+/* A single pair of conditions has room for a taller chart, even on a laptop. */
+@media (min-width: 1031px) and (min-height: 680px) and (max-height: 870px) {
+  #composer:not(
+    :has(
+      .conditionRow + .conditionRow,
+      #sweepSettings:not([hidden]),
+      .rowOptions:not([hidden]),
+      #composeCodeWrap[open]
+    )
+  ) {
+    & .composeBlock {
+      padding-block: 16px;
+    }
+    & .blockHeading {
+      margin-bottom: 14px;
+    }
+    & .blockActions {
+      margin-top: 14px;
+    }
+    & .vPresetLine {
+      margin-block: 16px;
+    }
+    & #composeRows {
+      gap: 15px;
+    }
+    & .vNotes {
+      margin-block: 14px;
+    }
+    & .vTrace {
+      height: 120px;
+    }
+    & .vStatsGrid {
+      padding-block: 15px;
+      row-gap: 14px;
+    }
+    & .vReport {
+      gap: 12px;
+      margin-block: 15px;
+    }
+    & .vTotal {
+      margin-block: 20px 14px;
+    }
+  }
+}
+@media (min-width: 791px) and (max-height: 660px) {
+  #composeFields,
+  #composePreview {
+    padding-block: 10px 14px;
+  }
+  #composeName {
+    height: 32px;
+  }
+  #composeRows {
+    gap: 9px;
+  }
+  .vTotal {
+    margin: 10px 0 6px;
+  }
+  .vTrace {
+    height: 78px;
+  }
+  .vStatsGrid {
+    padding-block: 8px;
+    row-gap: 7px;
+  }
+  .vReport {
+    margin-block: 9px;
+    gap: 6px;
+  }
+  .vStatsGrid strong {
+    font-size: 15px;
+  }
+  .vPreviewTitle h3 {
+    font-size: 14px;
+  }
+  .vKeys {
+    margin-block: 4px 8px;
+  }
+}
+@media (max-width: 790px) {
+  #composer .composeBody {
+    scroll-padding-block: 12px 24px;
+  }
+  #composePreview {
+    padding-bottom: 20px;
+  }
+}

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ico binary
+*.png binary
+*.woff2 binary
+# Preserve upstream bytes for checksum checks, including line endings.
+fonts/*-OFL.txt -text whitespace=cr-at-eol,-blank-at-eol
+desktop/sdk/*.txt -text whitespace=cr-at-eol,-blank-at-eol

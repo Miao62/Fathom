@@ -1,0 +1,34 @@
+# Private market data and local builds
+/data/
+/dist/
+/desktop/sdk/*.dll
+*.exe
+*.nupkg
+*.pdb
+*.zip
+*.bak
+*.tmp
+*.log
+*.csv
+*.sqlite*
+/selftest-*/
+/Fathom.html
+
+# User data, credentials and tool output
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.user
+*.suo
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
